@@ -3,60 +3,63 @@
 </p>
 
 <p align="center">
-<a href="https://bruceodima-portfolio.vercel.app"><b>Portfolio</b></a> ·
-<a href="https://bruceodima-mystory.vercel.app"><b>Notes</b></a> ·
-<a href="https://www.linkedin.com/in/bruce-orao-088376178"><b>LinkedIn</b></a>
+<a href="#projects"><b>Projects</b></a> ·
+<a href="#tech-stack"><b>Tech stack</b></a> ·
+<a href="#how-i-work"><b>How I work</b></a> ·
+<a href="#say-hello"><b>Say hello</b></a><br>
+<a href="https://bruceodima-portfolio.vercel.app">Portfolio</a> · <a href="https://bruceodima-mystory.vercel.app">Notes</a> · <a href="https://www.linkedin.com/in/bruce-orao-088376178">LinkedIn</a>
 </p>
 
-## Hello
+I am Bruce. I build websites with React, Next.js, TypeScript and WordPress, and I help developers who are stuck on API integrations. My back end work with Node.js is **in progress**.
 
-I am Bruce, a website developer in Nairobi. I studied Statistics and Computer Science, started as a freelancer, then spent time building and looking after WordPress and React sites. These days I help developers who are stuck on API integrations: REST, OAuth 2.0, JWT and webhooks.
-
-I am heading towards back-end development with Node.js and Express, and that part is **in progress**. I would rather say so than pretend.
-
-## Things you can open
+## Projects
 
 <p align="center">
-<a href="https://bruceodima-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.svg"><img src="assets/portfolio-light.svg" alt="My portfolio, live" width="410"></picture></a>
-<a href="https://loomira.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/yarn-and-loom-dark.svg"><img src="assets/yarn-and-loom-light.svg" alt="Yarn and Loom, a shop for handmade pieces, live" width="410"></picture></a>
-<a href="https://bruceodima-mystory.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark.svg"><img src="assets/notes-light.svg" alt="My notes and documentation site, live" width="410"></picture></a>
-<a href="https://task-board-six-psi.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kanban-dark.svg"><img src="assets/kanban-light.svg" alt="Kanban board demo, in progress" width="410"></picture></a>
+<a href="https://bruceodima-portfolio.vercel.app"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/portfolio-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/portfolio-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.svg"><img src="assets/portfolio-light.svg" alt="My portfolio, live" width="49%"></picture></a>
+<a href="https://loomira.vercel.app"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/yarn-and-loom-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/yarn-and-loom-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/yarn-and-loom-dark.svg"><img src="assets/yarn-and-loom-light.svg" alt="Yarn and Loom, a shop for handmade pieces, live" width="49%"></picture></a>
+</p>
+<p align="center">
+<a href="https://bruceodima-mystory.vercel.app"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/notes-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/notes-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/notes-dark.svg"><img src="assets/notes-light.svg" alt="My notes and documentation site, live" width="49%"></picture></a>
+<a href="https://task-board-six-psi.vercel.app"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/kanban-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/kanban-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/kanban-dark.svg"><img src="assets/kanban-light.svg" alt="Kanban board demo, in progress" width="49%"></picture></a>
 </p>
 
 <details>
-<summary><b>More of what I am working on</b></summary>
+<summary><b>Seven more I am working on</b></summary>
 <br>
 
-| Project | What it is | Where it is |
+| Project | What it is | Status |
 |---|---|---|
 | Timetabling and schedule sharing | Block study and work time, export schedules | Live |
-| Website testing and SEO platform | Checks a list of pages for SEO, accessibility and speed | In progress |
+| Website testing and SEO platform | Checks pages for SEO, accessibility and speed | In progress |
 | Check-in and check-out system | Time tracking for teams | In progress |
 | Campus Lite | Study groups and shared notes for students | In progress |
 | Infinity Reads | Online library | In progress |
 | API workflow builder | Build and test multi-step API requests visually | In progress |
 | Mobile banking app | Screen designs and flows in Flutter | Prototype |
 
-The code for these is private for now. The [write-ups](https://bruceodima-mystory.vercel.app/blog) explain how some of them work.
+Their code is private for now.
 
 </details>
 
-## What I use
+## Tech stack
 
-| Area | What I work with |
-|---|---|
-| **Front end** | JavaScript, TypeScript, HTML, CSS, React, Next.js, Angular, Tailwind CSS |
-| **Data and content** | PostgreSQL, MySQL, WordPress themes and plugins |
-| **Everyday tools** | REST APIs, Git and GitHub |
-| **In progress** | Node.js, Express and back-end design |
-| **Familiar** | Docker, Kubernetes |
-| **AI tools** | Claude, ChatGPT, Gemini and prompt engineering |
+<p align="center">
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack: JavaScript, TypeScript, HTML, CSS, React, Next.js, Angular, Tailwind CSS, PostgreSQL, MySQL, WordPress, REST APIs, OAuth 2.0, JWT, webhooks, Git and GitHub. In progress: Node.js and Express. Familiar: Docker and Kubernetes. AI tools: Claude, ChatGPT, Gemini and prompt engineering." width="100%"></picture>
+</p>
+
+## API help
+
+<p align="center">
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/debug-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/debug-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/debug-dark.svg"><img src="assets/debug-light.svg" alt="Example: an OAuth token request fails with 401 because the secret and URL are from different environments, then succeeds once they match" width="100%"></picture>
+</p>
+
+Sign-in errors, tokens that expire, webhooks that never arrive: send me the error message (never your keys) and what you expected to happen.
 
 ## How I work
 
-- **Ask first.** What is the person actually trying to do?
-- **Show something small early**, while changes are still cheap.
-- **Write it down**, so the next person is not guessing.
+<p align="center">
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/process-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/process-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/process-dark.svg"><img src="assets/process-light.svg" alt="Ask what you are trying to do, show something small early, build it clear and fast, then write it down" width="100%"></picture>
+</p>
 
 ## Say hello
 
@@ -64,6 +67,9 @@ The code for these is private for now. The [write-ups](https://bruceodima-mystor
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hours-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/hours-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hours-dark.svg"><img src="assets/hours-light.svg" alt="Available 2 PM to 6 AM East Africa Time, which is 6 AM to 10 PM US Eastern Standard Time" width="100%"></picture>
 </p>
 
-If you are hiring, building something or stuck on an integration, message me on [LinkedIn](https://www.linkedin.com/in/bruce-orao-088376178) or through my [portfolio](https://bruceodima-portfolio.vercel.app). I speak English and Swahili.
+<p align="center">
+Hiring, building something or stuck on an integration?<br>
+<a href="https://www.linkedin.com/in/bruce-orao-088376178"><b>Message me on LinkedIn</b></a> or use my <a href="https://bruceodima-portfolio.vercel.app"><b>portfolio</b></a>. English and Swahili.
+</p>
 
-<sub>The graphics on this page are my own, drawn by <a href="scripts/build.py">a small script</a>. No tracking counters and no borrowed widgets.</sub>
+<p align="center"><sub>Every graphic here is drawn by <a href="scripts/build.py">my own script</a>.</sub></p>
