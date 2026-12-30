@@ -3,10 +3,12 @@
 
     python3 scripts/build.py
 """
+import base64
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
+ICONS = OUT.parent / "icons"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 RED = "#d5163f"
@@ -27,14 +29,14 @@ PROJECTS = [
     ("kanban", "Kanban board", "In progress", "Drag, drop, done", "Next.js · React"),
 ]
 
-# group: (short tag, name)
+# group: (icon file in icons/, name). Logos come from Devicon, see icons/LICENSE.
+# Groups on the same row sit side by side.
 STACK = [
-    ("Front end", [("JS", "JavaScript"), ("TS", "TypeScript"), ("<>", "HTML"), ("#", "CSS"), ("Re", "React"), ("N", "Next.js"), ("Ng", "Angular"), ("Tw", "Tailwind CSS")]),
-    ("Data and content", [("Pg", "PostgreSQL"), ("My", "MySQL"), ("Wp", "WordPress")]),
-    ("APIs and tools", [("{}", "REST APIs"), ("OA", "OAuth 2.0"), ("JW", "JWT"), ("↗", "Webhooks"), ("Gt", "Git"), ("GH", "GitHub")]),
-    ("In progress", [("No", "Node.js"), ("Ex", "Express")]),
-    ("Familiar", [("Dk", "Docker"), ("K8", "Kubernetes")]),
-    ("AI tools", [("Cl", "Claude"), ("GP", "ChatGPT"), ("Ge", "Gemini"), ("›_", "Prompt engineering")]),
+    [("Front end", [("javascript", "JavaScript"), ("typescript", "TypeScript"), ("html5", "HTML"), ("css3", "CSS"), ("react", "React"), ("nextjs", "Next.js"), ("angular", "Angular"), ("tailwindcss", "Tailwind")])],
+    [("Data and content", [("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("wordpress", "WordPress")]),
+     ("Tools", [("git", "Git"), ("github", "GitHub"), ("oauth", "OAuth 2.0")])],
+    [("In progress", [("nodejs", "Node.js"), ("express", "Express")]),
+     ("Familiar", [("docker", "Docker"), ("kubernetes", "Kubernetes")])],
 ]
 
 STEPS = [("Ask", "What are you really", "trying to do?"), ("Sketch", "Show something", "small, early."), ("Build", "Keep it clear,", "fast and usable."), ("Write down", "So nobody has", "to guess later.")]
@@ -114,40 +116,42 @@ def project(t, slug, title, status, about, tools, phone):
     dot = f'<circle class="dot" cx="{31}" cy="{{y}}" r="7" fill="{colour}"/>'
     if phone:  # shown at about half size, so only big words
         body += text(24, 202, title, 36, t["ink"], 800) + dot.format(y=238) + text(46, 248, status, 29, colour, 600) + text(344, 250, "→", 38, t["accent"])
-        return svg(400, 280, f"{title}, {status}", body, style)
+        return svg(416, 296, f"{title}, {status}", f'<g transform="translate(8 8)">{body}</g>', style)
     body += (text(24, 192, title, 28, t["ink"], 800) + text(24, 222, about, 19, t["muted"]) + dot.format(y=264)
              + text(46, 270, status, 18, colour, 600) + f'<text class="mono" x="{360 - 30}" y="269" text-anchor="end" font-size="15" fill="{t["muted"]}">{escape(tools)}</text>'
              + text(350, 272, "→", 30, t["accent"]))
-    return svg(400, 300, f"{title} ({status}): {about}. {tools}", body, style)
+    return svg(416, 316, f"{title} ({status}): {about}. {tools}", f'<g transform="translate(8 8)">{body}</g>', style)
+
+
+def icon(name, x, y, size):
+    data = base64.b64encode((ICONS / f"{name}.svg").read_bytes()).decode()
+    return f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{data}"/>'
 
 
 def stack(t, phone):
-    width, size, height, pad = (420, 15, 36, 18) if phone else (800, 16, 40, 28)
-    left = pad if phone else 210
-    y, parts, i = pad, [], 0
-    for group, tools in STACK:
-        if phone:
-            parts.append(text(pad, y + 14, group, 15, t["muted"], 700))
-            y += 24
-        else:
-            parts.append(text(pad, y + 26, group, 16, t["muted"], 700))
-        x = left
-        for tag, name in tools:
-            w = int(len(name) * size * 0.58) + 60
-            if x + w > width - pad:
-                x, y = left, y + height + 10
-            soft = group in ("In progress", "Familiar")
-            chip = (box(x, y, w, height, t["panel"], t["line"], 10, 'stroke-dasharray="5 4"' if soft else "")
-                    + box(x + 6, y + 6, height - 12, height - 12, "none" if soft else RED, RED if soft else "none", 7)
-                    + text(x + 6 + (height - 12) / 2, y + height / 2 + 4.5, tag, 12, t["accent"] if soft else "#ffffff", 700, 'text-anchor="middle" class="mono"')
-                    + text(x + height + 2, y + height / 2 + 5.5, name, size, t["ink"], 600))
-            parts.append(f'<g class="chip" style="animation-delay:{i * 0.05:.2f}s">{chip}</g>')
-            x, i = x + w + 10, i + 1
-        y += height + 18
-    total = y - 18 + pad
-    body = box(1, 1, width - 2, total - 2, t["card"], t["line"], 20) + "".join(parts)
-    label = "Technologies. " + " ".join(f"{g}: {', '.join(n for _, n in tools)}." for g, tools in STACK)
-    style = ".chip{animation:wave 7s ease-in-out infinite}@keyframes wave{0%,8%,100%{transform:translateY(0)}4%{transform:translateY(-4px)}}"
+    width, pad, w, h, gap = (420, 24, 84, 100, 12) if phone else (800, 32, 82, 100, 11)
+    y, body, i = pad, "", 0
+    for row in STACK:
+        groups = [[g] for g in row] if phone else [row]
+        for line in groups:
+            x, tallest = pad, 0
+            for title, tools in line:
+                columns = 4 if phone else len(tools)
+                body += text(x, y + 16, title, 17, t["ink"], 700)
+                for k, (file, name) in enumerate(tools):
+                    tx, ty = x + (k % columns) * (w + gap), y + 32 + (k // columns) * (h + gap)
+                    # white tiles in both themes, so every logo keeps its own colours
+                    body += (f'<g class="tile" style="animation-delay:{i * 0.12:.2f}s">' + box(tx, ty, w, h, "#ffffff", "#d5dae1", 14)
+                             + icon(file, tx + (w - 44) / 2, ty + 16, 44) + text(tx + w / 2, ty + 83, name, 13, "#14181f", 600, 'text-anchor="middle"') + "</g>")
+                    i += 1
+                lines = (len(tools) + columns - 1) // columns
+                tallest = max(tallest, 32 + lines * (h + gap) - gap)
+                x += columns * (w + gap) - gap + 70
+            y += tallest + 34
+    total = y - 34 + pad
+    body = box(1, 1, width - 2, total - 2, t["card"], t["line"], 20) + body
+    label = "Technologies. " + " ".join(f"{g}: {', '.join(n for _, n in tools)}." for row in STACK for g, tools in row)
+    style = ".tile{animation:wave 8s ease-in-out infinite}@keyframes wave{0%,10%,100%{transform:translateY(0)}5%{transform:translateY(-5px)}}"
     return svg(width, total, label, body, style)
 
 
